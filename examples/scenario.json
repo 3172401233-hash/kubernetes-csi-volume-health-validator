@@ -1,0 +1,31 @@
+{
+  "conditions": [
+    {"volume_handle": "pvc-aaa", "condition": "Normal", "timestamp": 1.0},
+    {"volume_handle": "pvc-aaa", "condition": "Abnormal", "timestamp": 3.0,
+     "message": "controller: I/O error on device"},
+    {"volume_handle": "pvc-aaa", "condition": "Normal", "timestamp": 6.0,
+     "message": "volume recovered"}
+  ],
+  "attachments": [
+    {"volume_handle": "pvc-aaa", "node": "node-1", "attached": true,
+     "timestamp": 1.0}
+  ],
+  "node_stages": [
+    {"volume_handle": "pvc-aaa", "node": "node-1", "staged": true,
+     "timestamp": 1.0}
+  ],
+  "mounts": [
+    {"volume_handle": "pvc-aaa", "node": "node-1", "mounted": true,
+     "timestamp": 1.0}
+  ],
+  "node_events": [
+    {"node": "node-2", "connected": false, "timestamp": 2.0},
+    {"node": "node-2", "connected": true, "timestamp": 5.0}
+  ],
+  "pods": [
+    {"name": "web-0", "namespace": "default", "node": "node-1",
+     "volume_handles": ["pvc-aaa"], "scheduled_at": 1.5},
+    {"name": "stale-sched", "namespace": "default", "node": "node-1",
+     "volume_handles": ["pvc-aaa"], "scheduled_at": 4.0}
+  ]
+}
